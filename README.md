@@ -1,6 +1,6 @@
 # oh6kw-shorturl 🔗
 
-A colorful, lightweight URL shortener: a single PHP file and an SQLite database. No frameworks, no build step, no dependencies.
+A colorful, lightweight URL shortener built with PHP and SQLite. All application code is in one PHP file (`index.php`); the repo also includes an optional config template and server rules that protect the database. No frameworks, no build step, no dependencies.
 
 `https://example.com/some/very/long/address?with=parameters` → `example.com/s/?K`
 

@@ -1,6 +1,6 @@
 <?php
 /*
- * oh6kw-shorturl – a colorful, single-file URL shortener (PHP + SQLite)
+ * oh6kw-shorturl – a colorful URL shortener (PHP + SQLite); all application code is in this file
  * https://github.com/oh6kw/oh6kw-shorturl
  * License: MIT
  *
