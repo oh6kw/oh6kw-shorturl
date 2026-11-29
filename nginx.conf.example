@@ -1,0 +1,10 @@
+# oh6kw-shorturl – nginx example. Replace /s/ with the directory you installed into.
+
+# Never serve the database or config
+location ^~ /s/data/ { deny all; return 404; }
+location ~ ^/s/(config\.php|config\.sample\.php|README\.md|CHANGELOG\.md|LICENSE|nginx\.conf\.example)$ { deny all; return 404; }
+
+# Pretty links /s/Ab (set 'pretty_urls' => true)
+location /s/ {
+    try_files $uri $uri/ /s/index.php?$args;
+}

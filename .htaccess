@@ -1,0 +1,16 @@
+# oh6kw-shorturl – Apache rules
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|CHANGELOG\.md|LICENSE|nginx\.conf\.example)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^data/ - [F,L]
+    # Pretty links: /s/Ab -> index.php (set 'pretty_urls' => true in config.php)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([A-Za-z0-9_-]{1,32}\+?)$ index.php [L,QSA]
+</IfModule>
